@@ -1,0 +1,58 @@
+--------------------------------------------------------------
+RUN AFTER CLONING
+--------------------------------------------------------------
+1. Make sure MongoDB server is running on your system.
+2. Open a terminal and start MongoDB Shell:
+       mongosh
+3. Paste and run the commands below one by one.
+
+--------------------------------------------------------------
+DATABASE & SAMPLE DATA SETUP
+--------------------------------------------------------------
+use company
+
+db.employees.insertMany([
+  { employee_id: 101, name: "Sonia Rao", department: "Engineering", salary: 95000, hire_date: new Date("2023-01-15"), performance_score: 4.5, status: "Active" },
+  { employee_id: 102, name: "Rajesh Kumar", department: "HR", salary: 68000, hire_date: new Date("2024-03-22"), performance_score: 4.1, status: "Active" },
+  { employee_id: 103, name: "Arjun Singh", department: "Engineering", salary: 120000, hire_date: new Date("2022-06-01"), performance_score: 4.8, status: "Active" },
+  { employee_id: 104, name: "Priya Mehta", department: "Sales", salary: 85000, hire_date: new Date("2023-11-10"), performance_score: 4.2, status: "Active" },
+  { employee_id: 105, name: "Vikram Reddy", department: "Sales", salary: 85000, hire_date: new Date("2024-08-01"), status: "On Leave" }
+]);
+
+--------------------------------------------------------------
+QUERIES & EXPECTED OUTPUT (IN MONGOSH)
+--------------------------------------------------------------
+1. Comparison Selectors
+
+   a) $gt & $lte (Salary > 90000 and <= 120000):
+      db.employees.find({ salary: { $gt: 90000, $lte: 120000 } })
+      Expected: Sonia Rao (101), Arjun Singh (103)
+
+   b) $in (Department is HR or Sales):
+      db.employees.find({ department: { $in: ["HR", "Sales"] } })
+      Expected: Rajesh Kumar (102), Priya Mehta (104), Vikram Reddy (105)
+
+   c) $ne (Status is not "On Leave"):
+      db.employees.find({ status: { $ne: "On Leave" } })
+      Expected: Sonia Rao (101), Rajesh Kumar (102), Arjun Singh (103), Priya Mehta (104)
+
+2. Logical Selectors
+
+   a) Implicit $and (Engineering with performance_score >= 4.5):
+      db.employees.find({ department: "Engineering", performance_score: { $gte: 4.5 } })
+      Expected: Sonia Rao (101), Arjun Singh (103)
+
+   b) $or (Department is HR OR salary > 100000):
+      db.employees.find({ $or: [ { department: "HR" }, { salary: { $gt: 100000 } } ] })
+      Expected: Rajesh Kumar (102), Arjun Singh (103)
+
+3. Complex Combined Query
+
+   Active employees in Engineering or Sales hired before 2024:
+      db.employees.find({ status: "Active", department: { $in: ["Engineering", "Sales"] }, hire_date: { $lt: new Date("2024-01-01") } })
+      Expected: Sonia Rao (101), Arjun Singh (103), Priya Mehta (104)
+
+--------------------------------------------------------------
+RESET (OPTIONAL — BEFORE RE-INSERTING)
+--------------------------------------------------------------
+db.employees.drop()
