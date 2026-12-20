@@ -16,7 +16,17 @@ db.employees.insertMany([
   { employee_id: 102, name: "Rajesh Kumar", department: "HR", salary: 68000, hire_date: new Date("2024-03-22"), performance_score: 4.1, status: "Active" },
   { employee_id: 103, name: "Arjun Singh", department: "Engineering", salary: 120000, hire_date: new Date("2022-06-01"), performance_score: 4.8, status: "Active" },
   { employee_id: 104, name: "Priya Mehta", department: "Sales", salary: 85000, hire_date: new Date("2023-11-10"), performance_score: 4.2, status: "Active" },
-  { employee_id: 105, name: "Vikram Reddy", department: "Sales", salary: 85000, hire_date: new Date("2024-08-01"), status: "On Leave" }
+  { employee_id: 105, name: "Vikram Reddy", department: "Sales", salary: 85000, hire_date: new Date("2024-08-01"), status: "On Leave" },
+  { employee_id: 106, name: "Ananya Iyer", department: "Marketing", salary: 78000, hire_date: new Date("2023-04-18"), performance_score: 4.3, status: "Active" },
+  { employee_id: 107, name: "Karthik Nair", department: "Engineering", salary: 105000, hire_date: new Date("2022-09-12"), performance_score: 4.6, status: "Active" },
+  { employee_id: 108, name: "Neha Gupta", department: "Finance", salary: 92000, hire_date: new Date("2021-12-05"), performance_score: 4.4, status: "Active" },
+  { employee_id: 109, name: "Amit Verma", department: "HR", salary: 72000, hire_date: new Date("2023-07-25"), performance_score: 3.9, status: "Active" },
+  { employee_id: 110, name: "Divya Krishnan", department: "Marketing", salary: 81000, hire_date: new Date("2024-01-08"), performance_score: 4.0, status: "On Leave" },
+  { employee_id: 111, name: "Rohan Desai", department: "Finance", salary: 98000, hire_date: new Date("2022-02-14"), performance_score: 4.7, status: "Active" },
+  { employee_id: 112, name: "Sneha Pillai", department: "Engineering", salary: 88000, hire_date: new Date("2024-05-20"), performance_score: 4.2, status: "Active" },
+  { employee_id: 113, name: "Manish Joshi", department: "Sales", salary: 79000, hire_date: new Date("2023-02-27"), performance_score: 3.7, status: "Resigned" },
+  { employee_id: 114, name: "Kavya Menon", department: "Engineering", salary: 115000, hire_date: new Date("2021-10-03"), performance_score: 4.9, status: "Active" },
+  { employee_id: 115, name: "Suresh Babu", department: "Operations", salary: 70000, hire_date: new Date("2024-10-14"), status: "Active" }
 ]);
 
 --------------------------------------------------------------
